@@ -6,10 +6,10 @@ namespace HogerLager
 {
     public class card
     {
-        private int Value;
-        private string Colour;
-        private string Suit;
-        private string Name;
+        public int Value;
+        public string Colour;
+        public string Suit;
+        public string Name;
         public card(string name,int value, string colour, string suit)
         {
             Name = name;
@@ -138,6 +138,10 @@ namespace HogerLager
         public string Printcard()
         {
             return $" {this.Name} ({this.Value}) ({this.Colour}) ({this.Suit})";
+        }
+        public int Printvalue()
+        {
+            return this.Value;
         }
     }
 }
