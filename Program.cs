@@ -1,60 +1,99 @@
-﻿namespace HogerLager
+﻿using System.Reflection;
+
+namespace HogerLager
 {
     internal class Program
     {
         static void Main(string[] args)
         {
             Console.WriteLine("welcome to higher or lower");
-            card gueen = new card();
-            List<card> deck = gueen.Initialiseer();
+            Card gueen = new Card();
+            List<Card> deck = gueen.Initialiseer();
             bool stop = false;
             bool stop_all = false;
             while (stop_all != true)
             {
-                List<card> shuffeld_deck = deck.OrderBy(_ => Guid.NewGuid()).ToList();
-                int score = 0;
+                List<Card> shuffeld_deck = deck.OrderBy(_ => Guid.NewGuid()).ToList();
                 stop = false;
-                for (int i = 0; i <= shuffeld_deck.Count; i++)
+                int score = 0;
+                int i = 0;
+                for ( i = 0; i < shuffeld_deck.Count; i++)
                 {
                     if (stop == true)
                     {
-                        Console.WriteLine("game over :3");
+                        Console.WriteLine("game over");
                         break;
                     }
                     {
-                        card current_card = shuffeld_deck[i];
-                        card next_card = shuffeld_deck[i + 1];
-                        string full_card = current_card.Printcard();
-                        string next_full_card = next_card.Printcard();
+                        Card current_Card = shuffeld_deck[i];
+                        Card next_Card = shuffeld_deck[i + 1];
+                        string full_Card = current_Card.Printcard();
+                        string next_full_Card = next_Card.Printcard();
                         if (i == 0)
                         {
-                            Console.WriteLine(full_card);
+                            Console.WriteLine(full_Card);
                         }
-                        Console.WriteLine("is the next card higher or lower?");
+                        Console.WriteLine("is the next Card higher or lower?");
                         string guess = Console.ReadLine();
-                        if (guess.ToUpper() == "FUCK" || guess.ToUpper() == "BITCH" ||
-                            guess.ToUpper() == "CUNT" || guess.ToUpper() == "ASSHOLE" ||
-                            guess.ToUpper() == "MOTHERFUCKER" || guess.ToUpper() == "FUCK YOU"|| 
-                            guess.ToUpper() == "")
-                        {
-                            stop = true;
-                            stop_all = true;
-                            break;
-                        }
                         while (true)
                         {
-                            if (guess.ToUpper() == "HIGHER" && next_card.Value >= current_card.Value || guess.ToUpper() == "H" && next_card.Value >= current_card.Value
-                                   || guess.ToUpper() == "LOWER" && next_card.Value <= current_card.Value || guess.ToUpper() == "L" && next_card.Value <= current_card.Value)
+                            if (guess.ToUpper() == "FUCK" || guess.ToUpper() == "BITCH" ||
+                            guess.ToUpper() == "CUNT" || guess.ToUpper() == "ASSHOLE" ||
+                            guess.ToUpper() == "MOTHERFUCKER" || guess.ToUpper() == "FUCK YOU" ||
+                            guess.ToUpper() == "")
                             {
-                                Console.WriteLine(next_full_card);
-                                score++;
-                                Console.WriteLine("wow good job you now have 1 extra point :3");
+                                Console.WriteLine("swearing ins't nice :3");
+                                stop = true;
+                                stop_all = true;
                                 break;
                             }
-                            else if (guess.ToUpper() == "HIGHER" && next_card.Value <= current_card.Value || guess.ToUpper() == "H" && next_card.Value <= current_card.Value
-                                    || guess.ToUpper() == "LOWER" && next_card.Value >= current_card.Value || guess.ToUpper() == "L" && next_card.Value >= current_card.Value)
+                            if (guess.ToUpper() == "HIGHER" && next_Card.Value == current_Card.Value || guess.ToUpper() == "H" && next_Card.Value == current_Card.Value
+                                     || guess.ToUpper() == "LOWER" && next_Card.Value == current_Card.Value || guess.ToUpper() == "L" && next_Card.Value == current_Card.Value)
                             {
-                                Console.WriteLine(next_full_card);
+                                if (next_Card.Colour == current_Card.Colour && next_Card.Value == current_Card.Value)
+                                {
+                                    Console.WriteLine(next_full_Card);
+                                    Console.WriteLine("wow you got lucky X2 points");
+                                    score = score * 2;
+                                    break; 
+                                }
+                                else
+                                {
+                                    Console.WriteLine(next_full_Card);
+                                    Console.WriteLine("same value. bonus points");
+                                    score = score + 4;
+                                    break;
+                                }
+                            }
+                            else if (guess.ToUpper() == "HIGHER" && next_Card.Value > current_Card.Value || guess.ToUpper() == "H" && next_Card.Value > current_Card.Value
+                                   || guess.ToUpper() == "LOWER" && next_Card.Value < current_Card.Value || guess.ToUpper() == "L" && next_Card.Value < current_Card.Value)
+                            {
+                                if (next_Card.Colour == current_Card.Colour)
+                                {
+                                    Console.WriteLine(next_full_Card);
+                                    Console.WriteLine("same colour, +2 points");
+                                    score = score + 2;
+                                    break;
+                                }
+                                else if (next_Card.Suit == current_Card.Suit)
+                                {
+                                    Console.WriteLine(next_full_Card);
+                                    Console.WriteLine("same suit, +4 points");
+                                    score = score + 4;
+                                    break;
+                                }
+                                else
+                                {
+                                    Console.WriteLine(next_full_Card);
+                                    Console.WriteLine("+1 point");
+                                    score++;
+                                    break;
+                                }
+                            }
+                            else if (guess.ToUpper() == "HIGHER" && next_Card.Value < current_Card.Value || guess.ToUpper() == "H" && next_Card.Value < current_Card.Value
+                                    || guess.ToUpper() == "LOWER" && next_Card.Value > current_Card.Value || guess.ToUpper() == "L" && next_Card.Value > current_Card.Value)
+                            {
+                                Console.WriteLine(next_full_Card);
                                 stop = true;
                                 break;
                             }
@@ -67,24 +106,26 @@
 
                     }
                 }
-                Console.WriteLine($"wow you suck, only {score} points :3");
+                Console.WriteLine($"you got {score} points");
                 while (stop_all == false)
                 {
                     Console.WriteLine("would you like to retry");
                     string retry = Console.ReadLine();
                         if (retry.ToUpper() == "YES" || retry.ToUpper() == "Y")
                         {
+                        Console.Clear();
                             break;
                         }
                         else if (retry.ToUpper() == "NO" || retry.ToUpper() == "N")
                         {
-                            Console.WriteLine("well womp womp your staying :3");
+                            Console.WriteLine("goodbye");
+                            stop = true;
+                            stop_all = true;
                             break;
                         }
                         else
                         {
-                            Console.WriteLine("try something real lmao :3");
-                            retry = Console.ReadLine();
+                            Console.WriteLine("wrong input");
                         }
                     }
             }

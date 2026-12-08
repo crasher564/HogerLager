@@ -4,81 +4,81 @@ using System.Text;
 
 namespace HogerLager
 {
-    public class card
+    public class Card
     {
         public int Value;
         public string Colour;
         public string Suit;
         public string Name;
-        public card(string name,int value, string colour, string suit)
+        public Card(string name,int value, string colour, string suit)
         {
             Name = name;
             Value = value;
             Suit = suit;
             Colour = colour;
         }
-        public card()
+        public Card()
         {
             Name = "" ;
             Value = 0 ;
             Suit = "" ;
             Colour = "" ;
         }
-        public List<card> Initialiseer()
+        public List<Card> Initialiseer()
         {
-            card spades_2 = new card("2 of spades",2, "spades", "black");
-            card spades_3 = new card("3 of spades",3, "spades", "black");
-            card spades_4 = new card("4 of spades",4, "spades", "black");
-            card spades_5 = new card("5 0f spades",5, "spades", "black");
-            card spades_6 = new card("6 0f spades", 6, "spades", "black");
-            card spades_7 = new card("7 0f spades", 7, "spades", "black");
-            card spades_8 = new card("8 0f spades", 8, "spades", "black");
-            card spades_9 = new card("9 0f spades", 9, "spades", "black");
-            card spades_10 = new card("10 0f spades", 10, "spades", "black");
-            card spades_jack = new card("jack 0f spades", 11, "spades", "black");
-            card spades_king = new card("king 0f spades", 12, "spades", "black");
-            card spades_queen = new card("queen 0f spades", 13, "spades", "black");
-            card spades_ace = new card("ace of spades", 14, "spades", "black");
-            card clubs_2 = new card("2 0f clubs", 2, "clubs", "black");
-            card clubs_3 = new card("3 0f clubs", 3, "clubs", "black");
-            card clubs_4 = new card("4 0f clubs", 4, "clubs", "black");
-            card clubs_5 = new card("5 0f clubs", 5, "clubs", "black");
-            card clubs_6 = new card("6 0f clubs", 6, "clubs", "black");
-            card clubs_7 = new card("7 0f clubs", 7, "clubs", "black");
-            card clubs_8 = new card("8 0f clubs", 8, "clubs", "black");
-            card clubs_9 = new card("9 0f clubs", 9, "clubs", "black");
-            card clubs_10 = new card("10 0f clubs", 10, "clubs", "black");
-            card clubs_jack = new card("jack 0f clubs", 11, "clubs", "black");
-            card clubs_king = new card("king 0f clubs", 12, "clubs", "black");
-            card clubs_queen = new card("queen 0f clubs", 13, "clubs", "black");
-            card clubs_ace = new card("ace 0f clubs", 14, "clubs", "black");
-            card hearts_2 = new card("2 0f hearts", 2, "hearts", "red");
-            card hearts_3 = new card("3 0f hearts", 3, "hearts", "red");
-            card hearts_4 = new card("4 0f hearts", 4, "hearts", "red");
-            card hearts_5 = new card("5 0f hearts", 5, "hearts", "red");
-            card hearts_6 = new card("6 0f hearts", 6, "hearts", "red");
-            card hearts_7 = new card("7 0f hearts", 7, "hearts", "red");
-            card hearts_8 = new card("8 0f hearts", 8, "hearts", "red");
-            card hearts_9 = new card("9 0f hearts", 9, "hearts", "red");
-            card hearts_10 = new card("10 0f hearts", 10, "hearts", "red");
-            card hearts_jack = new card("jack 0f hearts", 11, "hearts", "red");
-            card hearts_king = new card("king 0f hearts", 12, "hearts", "red");
-            card hearts_queen = new card("queen 0f hearts", 13, "hearts", "red");
-            card hearts_ace = new card("ace 0f hearts", 14, "hearts", "red");
-            card diamonds_2 = new card("2 0f diamonds", 2, "diamonds", "red");
-            card diamonds_3 = new card("3 0f diamonds", 3, "diamonds", "red");
-            card diamonds_4 = new card("4 0f diamonds", 4, "diamonds", "red");
-            card diamonds_5 = new card("5 0f diamonds", 5, "diamonds", "red");
-            card diamonds_6 = new card("6 0f diamonds", 6, "diamonds", "red");
-            card diamonds_7 = new card("7 0f diamonds", 7, "diamonds", "red");
-            card diamonds_8 = new card("8 0f diamonds", 8, "diamonds", "red");
-            card diamonds_9 = new card("9 0f diamonds", 9, "diamonds", "red");
-            card diamonds_10 = new card("10 0f diamonds", 10, "diamonds", "red");
-            card diamonds_jack = new card("jack 0f diamonds", 11, "diamonds", "red");
-            card diamonds_king = new card("king 0f diamonds", 12, "diamonds", "red");
-            card diamonds_queen = new card("queen 0f diamonds", 13, "diamonds", "red");
-            card diamonds_ace = new card("ace 0f diamonds", 14, "diamonds", "red");
-            List<card> deck = new List<card>();
+            Card spades_2 = new Card("2 of spades",2, "spades", "black");
+            Card spades_3 = new Card("3 of spades",3, "spades", "black");
+            Card spades_4 = new Card("4 of spades",4, "spades", "black");
+            Card spades_5 = new Card("5 0f spades",5, "spades", "black");
+            Card spades_6 = new Card("6 0f spades", 6, "spades", "black");
+            Card spades_7 = new Card("7 0f spades", 7, "spades", "black");
+            Card spades_8 = new Card("8 0f spades", 8, "spades", "black");
+            Card spades_9 = new Card("9 0f spades", 9, "spades", "black");
+            Card spades_10 = new Card("10 0f spades", 10, "spades", "black");
+            Card spades_jack = new Card("jack 0f spades", 11, "spades", "black");
+            Card spades_king = new Card("king 0f spades", 12, "spades", "black");
+            Card spades_queen = new Card("queen 0f spades", 13, "spades", "black");
+            Card spades_ace = new Card("ace of spades", 14, "spades", "black");
+            Card clubs_2 = new Card("2 0f clubs", 2, "clubs", "black");
+            Card clubs_3 = new Card("3 0f clubs", 3, "clubs", "black");
+            Card clubs_4 = new Card("4 0f clubs", 4, "clubs", "black");
+            Card clubs_5 = new Card("5 0f clubs", 5, "clubs", "black");
+            Card clubs_6 = new Card("6 0f clubs", 6, "clubs", "black");
+            Card clubs_7 = new Card("7 0f clubs", 7, "clubs", "black");
+            Card clubs_8 = new Card("8 0f clubs", 8, "clubs", "black");
+            Card clubs_9 = new Card("9 0f clubs", 9, "clubs", "black");
+            Card clubs_10 = new Card("10 0f clubs", 10, "clubs", "black");
+            Card clubs_jack = new Card("jack 0f clubs", 11, "clubs", "black");
+            Card clubs_king = new Card("king 0f clubs", 12, "clubs", "black");
+            Card clubs_queen = new Card("queen 0f clubs", 13, "clubs", "black");
+            Card clubs_ace = new Card("ace 0f clubs", 14, "clubs", "black");
+            Card hearts_2 = new Card("2 0f hearts", 2, "hearts", "red");
+            Card hearts_3 = new Card("3 0f hearts", 3, "hearts", "red");
+            Card hearts_4 = new Card("4 0f hearts", 4, "hearts", "red");
+            Card hearts_5 = new Card("5 0f hearts", 5, "hearts", "red");
+            Card hearts_6 = new Card("6 0f hearts", 6, "hearts", "red");
+            Card hearts_7 = new Card("7 0f hearts", 7, "hearts", "red");
+            Card hearts_8 = new Card("8 0f hearts", 8, "hearts", "red");
+            Card hearts_9 = new Card("9 0f hearts", 9, "hearts", "red");
+            Card hearts_10 = new Card("10 0f hearts", 10, "hearts", "red");
+            Card hearts_jack = new Card("jack 0f hearts", 11, "hearts", "red");
+            Card hearts_king = new Card("king 0f hearts", 12, "hearts", "red");
+            Card hearts_queen = new Card("queen 0f hearts", 13, "hearts", "red");
+            Card hearts_ace = new Card("ace 0f hearts", 14, "hearts", "red");
+            Card diamonds_2 = new Card("2 0f diamonds", 2, "diamonds", "red");
+            Card diamonds_3 = new Card("3 0f diamonds", 3, "diamonds", "red");
+            Card diamonds_4 = new Card("4 0f diamonds", 4, "diamonds", "red");
+            Card diamonds_5 = new Card("5 0f diamonds", 5, "diamonds", "red");
+            Card diamonds_6 = new Card("6 0f diamonds", 6, "diamonds", "red");
+            Card diamonds_7 = new Card("7 0f diamonds", 7, "diamonds", "red");
+            Card diamonds_8 = new Card("8 0f diamonds", 8, "diamonds", "red");
+            Card diamonds_9 = new Card("9 0f diamonds", 9, "diamonds", "red");
+            Card diamonds_10 = new Card("10 0f diamonds", 10, "diamonds", "red");
+            Card diamonds_jack = new Card("jack 0f diamonds", 11, "diamonds", "red");
+            Card diamonds_king = new Card("king 0f diamonds", 12, "diamonds", "red");
+            Card diamonds_queen = new Card("queen 0f diamonds", 13, "diamonds", "red");
+            Card diamonds_ace = new Card("ace 0f diamonds", 14, "diamonds", "red");
+            List<Card> deck = new List<Card>();
             deck.Add(spades_2);
             deck.Add(spades_3);
             deck.Add(spades_4);
