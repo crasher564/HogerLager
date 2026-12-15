@@ -1,4 +1,6 @@
-﻿using System.Reflection;
+﻿using System.Collections;
+using System.Reflection;
+using MySqlConnector;
 
 namespace HogerLager
 {
@@ -6,7 +8,9 @@ namespace HogerLager
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("welcome to higher or lower");
+            Console.BackgroundColor = ConsoleColor.DarkBlue;
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine("\u001b[3m welcome to higher or lower");
             Card gueen = new Card();
             List<Card> deck = gueen.Initialiseer();
             bool stop = false;
@@ -21,7 +25,7 @@ namespace HogerLager
                 {
                     if (stop == true)
                     {
-                        Console.WriteLine("game over");
+                        Console.Write(" game over");
                         break;
                     }
                     {
@@ -33,7 +37,7 @@ namespace HogerLager
                         {
                             Console.WriteLine(full_Card);
                         }
-                        Console.WriteLine("is the next Card higher or lower?");
+                        Console.WriteLine(" is the next Card higher or lower?");
                         string guess = Console.ReadLine();
                         while (true)
                         {
@@ -42,56 +46,56 @@ namespace HogerLager
                             guess.ToUpper() == "MOTHERFUCKER" || guess.ToUpper() == "FUCK YOU" ||
                             guess.ToUpper() == "")
                             {
-                                Console.WriteLine("swearing ins't nice :3");
+                                Console.WriteLine(" swearing ins't nice :3");
                                 stop = true;
                                 stop_all = true;
                                 break;
                             }
                             if (guess.ToUpper() == "HIGHER" && next_Card.Value == current_Card.Value || guess.ToUpper() == "H" && next_Card.Value == current_Card.Value
-                                     || guess.ToUpper() == "LOWER" && next_Card.Value == current_Card.Value || guess.ToUpper() == "L" && next_Card.Value == current_Card.Value)
+                              || guess.ToUpper() == "LOWER" && next_Card.Value == current_Card.Value || guess.ToUpper() == "L" && next_Card.Value == current_Card.Value)
                             {
-                                if (next_Card.Colour == current_Card.Colour && next_Card.Value == current_Card.Value)
+                                if (current_Card.Colour == next_Card.Colour)
                                 {
                                     Console.WriteLine(next_full_Card);
-                                    Console.WriteLine("wow you got lucky X2 points");
+                                    Console.WriteLine(" wow you got lucky X2 points");
                                     score = score * 2;
                                     break; 
                                 }
                                 else
                                 {
                                     Console.WriteLine(next_full_Card);
-                                    Console.WriteLine("same value. bonus points");
-                                    score = score + 4;
+                                    Console.WriteLine(" same value. +6 points");
+                                    score = score + 6;
                                     break;
                                 }
                             }
                             else if (guess.ToUpper() == "HIGHER" && next_Card.Value > current_Card.Value || guess.ToUpper() == "H" && next_Card.Value > current_Card.Value
                                    || guess.ToUpper() == "LOWER" && next_Card.Value < current_Card.Value || guess.ToUpper() == "L" && next_Card.Value < current_Card.Value)
                             {
-                                if (next_Card.Colour == current_Card.Colour)
+                                if (current_Card.Suit == next_Card.Suit )
                                 {
                                     Console.WriteLine(next_full_Card);
-                                    Console.WriteLine("same colour, +2 points");
-                                    score = score + 2;
+                                    Console.WriteLine(" same suit, +4 points");
+                                    score = score + 4;
                                     break;
                                 }
-                                else if (next_Card.Suit == current_Card.Suit)
+                                else if (current_Card.Colour == next_Card.Colour)
                                 {
                                     Console.WriteLine(next_full_Card);
-                                    Console.WriteLine("same suit, +4 points");
-                                    score = score + 4;
+                                    Console.WriteLine(" same colour, +2 points");
+                                    score = score + 2;
                                     break;
                                 }
                                 else
                                 {
                                     Console.WriteLine(next_full_Card);
-                                    Console.WriteLine("+1 point");
+                                    Console.WriteLine(" +1 point");
                                     score++;
                                     break;
                                 }
                             }
                             else if (guess.ToUpper() == "HIGHER" && next_Card.Value < current_Card.Value || guess.ToUpper() == "H" && next_Card.Value < current_Card.Value
-                                    || guess.ToUpper() == "LOWER" && next_Card.Value > current_Card.Value || guess.ToUpper() == "L" && next_Card.Value > current_Card.Value)
+                                   || guess.ToUpper() == "LOWER" && next_Card.Value > current_Card.Value || guess.ToUpper() == "L" && next_Card.Value > current_Card.Value)
                             {
                                 Console.WriteLine(next_full_Card);
                                 stop = true;
@@ -99,17 +103,18 @@ namespace HogerLager
                             }
                             else
                             {
-                                Console.WriteLine("try something real lmao :3");
+                                Console.WriteLine(" try something real lmao :3");
                                 guess = Console.ReadLine();
                             }
                         }
 
                     }
                 }
-                Console.WriteLine($"you got {score} points");
+                Console.WriteLine($" you got {score} points" +
+                    $" and got to card {i +1}");
                 while (stop_all == false)
                 {
-                    Console.WriteLine("would you like to retry");
+                    Console.WriteLine(" would you like to retry");
                     string retry = Console.ReadLine();
                         if (retry.ToUpper() == "YES" || retry.ToUpper() == "Y")
                         {
@@ -118,14 +123,41 @@ namespace HogerLager
                         }
                         else if (retry.ToUpper() == "NO" || retry.ToUpper() == "N")
                         {
-                            Console.WriteLine("goodbye");
+                        Console.WriteLine("what is your name");
+                        string spelernaam = Console.ReadLine();
+                        string connectionString = "Server=127.0.0.1;Database=hogerlager;User=root;Password=Broekpolder22@;";
+                        using (var connectie = new MySqlConnection(connectionString))
+                        {
+                            connectie.Open();
+                            string results = "INSERT INTO resultaten (spelernaam, score, gespeeld_op)VALUES(@naam, @score, @datum); ";
+                            using (var command = new MySqlCommand(results, connectie))
+                            {
+                                command.Parameters.AddWithValue("@naam", spelernaam);
+                                command.Parameters.AddWithValue("@score", score);
+                                command.Parameters.AddWithValue("@datum", DateTime.Now);
+                                command.ExecuteNonQuery();
+                            }
+                            string query = "SELECT spelernaam, score FROM resultaten ORDER BY score DESC LIMIT 5; ";
+                            using (var command = new MySqlCommand(query, connectie))
+                            using (var reader = command.ExecuteReader())
+                            {
+                                while (reader.Read())
+                                {
+                                    Console.WriteLine(reader.GetString("spelernaam") + ": " +
+                                    reader.GetString("datum") + ": " +
+                                    reader.GetInt32("score"));
+                                }
+                            }
+                        }
+                        Console.ReadLine();
+                        Console.WriteLine("goodbye");
                             stop = true;
                             stop_all = true;
                             break;
                         }
                         else
                         {
-                            Console.WriteLine("wrong input");
+                            Console.WriteLine(" wrong input");
                         }
                     }
             }
