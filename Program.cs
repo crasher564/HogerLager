@@ -129,23 +129,23 @@ namespace HogerLager
                         using (var connectie = new MySqlConnection(connectionString))
                         {
                             connectie.Open();
-                            string results = "INSERT INTO resultaten (spelernaam, score, gespeeld_op)VALUES(@naam, @score, @datum); ";
-                            using (var command = new MySqlCommand(results, connectie))
+                            string insert_results = "INSERT INTO resultaten (spelernaam, score, gespeeld_op)VALUES(@naam, @score, @datum); ";
+                            using (var command = new MySqlCommand(insert_results, connectie))
                             {
                                 command.Parameters.AddWithValue("@naam", spelernaam);
                                 command.Parameters.AddWithValue("@score", score);
                                 command.Parameters.AddWithValue("@datum", DateTime.Now);
                                 command.ExecuteNonQuery();
                             }
-                            string query = "SELECT spelernaam, score FROM resultaten ORDER BY score DESC LIMIT 5; ";
-                            using (var command = new MySqlCommand(query, connectie))
+                            string get_all_results = "SELECT spelernaam, score FROM resultaten ORDER BY score DESC LIMIT 5; ";
+                            using (var command = new MySqlCommand(get_all_results, connectie))
                             using (var reader = command.ExecuteReader())
                             {
                                 while (reader.Read())
                                 {
                                     Console.WriteLine(reader.GetString("spelernaam") + ": " +
-                                    reader.GetString("datum") + ": " +
-                                    reader.GetInt32("score"));
+                                    reader.GetInt32("score") + " at" +
+                                    reader.GetString("datum"));
                                 }
                             }
                         }
